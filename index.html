@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam Hojer Fan Page 🚎</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #fff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #eee;
+      display: flex; justify-content: center; gap: 2rem;
+      padding: 0.9rem 1rem;
+    }
+    nav a {
+      text-decoration: none; color: #555; font-size: 0.85rem;
+      font-weight: 600; transition: color 0.2s;
+    }
+    nav a:hover { color: #e63946; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 1.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-img {
+      width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #e63946; margin-bottom: 1.5rem;
+      transition: transform 0.3s; background: #f5f5f5;
+    }
+    .hero-img:hover { transform: rotate(5deg) scale(1.05); }
+    .hero h1 { font-size: clamp(2.5rem,8vw,5rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem; }
+    .hero h1 span { color: #e63946; }
+    .hero p { font-size: clamp(1rem,2.5vw,1.3rem); color: #777; max-width: 500px; margin-bottom: 2rem; }
+
+    .trolley-runner {
+      position: absolute; bottom: 30px; font-size: 3rem;
+      animation: drive 14s linear infinite; cursor: pointer; user-select: none;
+    }
+    @keyframes drive {
+      0%   { left: -100px; }
+      100% { left: calc(100% + 100px); }
+    }
+
+    /* Sections */
+    section { max-width: 800px; margin: 0 auto; padding: 5rem 1.5rem; }
+    .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.3rem; text-align: center; }
+    .section-sub { text-align: center; color: #999; margin-bottom: 2.5rem; font-size: 0.95rem; }
+
+    /* About */
+    .about-card {
+      background: #fafafa; border-radius: 16px; padding: 2rem; border: 1px solid #eee;
+    }
+    .about-card p { color: #555; font-size: 1.05rem; margin-bottom: 0.8rem; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+    .tag {
+      padding: 0.3rem 0.9rem; background: #fff; border: 1px solid #ddd;
+      border-radius: 50px; font-size: 0.8rem; color: #555; transition: border-color 0.2s, color 0.2s;
+    }
+    .tag:hover { border-color: #e63946; color: #e63946; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; }
+    .gallery img {
+      width: 100%; height: 200px; object-fit: cover; border-radius: 12px;
+      border: 1px solid #eee; background: #f5f5f5; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;
+    }
+    .gallery img:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+    /* Song */
+    .song-box {
+      text-align: center; background: #fafafa; border-radius: 16px;
+      padding: 2.5rem 2rem; border: 1px solid #eee;
+    }
+    .song-box .emoji { font-size: 3rem; margin-bottom: 0.8rem; }
+    .song-box p { color: #777; margin-bottom: 1.2rem; }
+    .song-box audio { width: 100%; max-width: 400px; }
+
+    /* Facts */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; }
+    .fact {
+      text-align: center; padding: 1.5rem 1rem; background: #fafafa;
+      border-radius: 12px; border: 1px solid #eee; transition: transform 0.2s;
+    }
+    .fact:hover { transform: translateY(-3px); }
+    .fact .num { font-size: 2.2rem; font-weight: 900; color: #e63946; }
+    .fact .label { font-size: 0.85rem; color: #888; margin-top: 0.2rem; }
+    .fact .icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+    /* Finale */
+    .finale { text-align: center; padding: 5rem 1.5rem; max-width: 800px; margin: 0 auto; }
+    .finale h2 { font-size: clamp(1.4rem,4vw,2.2rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .finale p { color: #999; margin-bottom: 1.5rem; }
+    .confetti-btn {
+      padding: 0.8rem 2rem; background: #e63946; color: #fff; border: none;
+      border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .confetti-btn:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(230,57,70,0.3); }
+
+    /* Footer */
+    footer { text-align: center; padding: 2rem; color: #bbb; font-size: 0.8rem; border-top: 1px solid #eee; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #222; color: #fff; padding: 0.8rem 1.5rem; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600; z-index: 9999;
+      transition: transform 0.4s cubic-bezier(0.68,-0.55,0.27,1.55);
+      pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Confetti canvas */
+    #confetti {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 9998;
+    }
+
+    /* Responsive */
+    @media (max-width:600px) {
+      nav { gap: 1rem; } nav a { font-size: 0.75rem; }
+      section { padding: 3.5rem 1.2rem; }
+      .gallery { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#top">Domů</a>
+    <a href="#about">O Adamovi</a>
+    <a href="#trolley">Trolejbusy</a>
+    <a href="#song">Hymna</a>
+    <a href="#facts">Fakta</a>
+  </nav>
+
+  <canvas id="confetti"></canvas>
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <img class="hero-img" src="adam.jpg" alt="Adam Hojer">
+    <h1>Adam <span>Hojer</span></h1>
+    <p>Učitel programování, znalec trolejbusů a legenda ve svých 20 letech.</p>
+    <span class="trolley-runner" onclick="honk()" title="Klikni!">🚎</span>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">Kdo je Adam? 🤔</h2>
+    <p class="section-sub">Krátký (a naprosto objektivní) popis</p>
+    <div class="about-card">
+      <p>Adam Hojer — člověk, který dokáže vysvětlit <code>for</code> cyklus tak, že to pochopíš, a zároveň ti řekne, proč je trolejbus nejlepší dopravní prostředek na světě.</p>
+      <p>Ve svých 20 letech učí programování, jako by to dělal celý život. Studenti ho zbožňují (většinou). Trolejbusy ho zbožňují taky (asi).</p>
+      <p>Pokud ho vidíš zamyšleného, buď ladí bug, nebo přemýšlí nad trolejbusovou linkou. 🚎</p>
+      <div class="tags">
+        <span class="tag">💻 Programátor</span>
+        <span class="tag">🚎 Trolejbusový fanoušek</span>
+        <span class="tag">🎓 Učitel</span>
+        <span class="tag">🐛 Lovec bugů</span>
+        <span class="tag">☕ Powered by kafe</span>
+        <span class="tag">🧠 20 let, 200 IQ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TROLLEYBUSES -->
+  <section id="trolley">
+    <h2 class="section-title">Trolejbusy 🚎</h2>
+    <p class="section-sub">Adamova jediná pravá láska</p>
+    <div class="gallery">
+      <img src="trolley1.png" alt="Trolejbus" onclick="honk()">
+      <img src="trolley2.png" alt="Trolejbus" onclick="honk()">
+      <img src="trolley3.png" alt="Trolejbus" onclick="honk()">
+    </div>
+  </section>
+
+  <!-- SONG -->
+  <section id="song">
+    <h2 class="section-title">Hymna 🎵</h2>
+    <p class="section-sub">Každá legenda potřebuje svůj soundtrack</p>
+    <div class="song-box">
+      <div class="emoji">🎧</div>
+      <p>Pusť si to. Zavři oči. Představ si Adama jak jede trolejbusem.</p>
+      <audio controls src="song.mp3" preload="none"></audio>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section id="facts">
+    <h2 class="section-title">Statistiky 📊</h2>
+    <p class="section-sub">100% vědecky ověřené údaje (důvěřuj mi bráško)</p>
+    <div class="facts">
+      <div class="fact"><div class="icon">💻</div><div class="num" data-target="847293">0</div><div class="label">Řádků kódu</div></div>
+      <div class="fact"><div class="icon">🚎</div><div class="num" data-target="12547">0</div><div class="label">Trolejbusů obdivováno</div></div>
+      <div class="fact"><div class="icon">😵‍💫</div><div class="num" data-target="4021">0</div><div class="label">Zmatených studentů</div></div>
+      <div class="fact"><div class="icon">🐛</div><div class="num" data-target="99999">0</div><div class="label">Bugů ve 3 ráno</div></div>
+      <div class="fact"><div class="icon">☕</div><div class="num" data-target="31892">0</div><div class="label">Šálků kafe</div></div>
+      <div class="fact"><div class="icon">🔁</div><div class="num" data-target="1">0</div><div class="label">Úspěšných vysvětlení rekurze</div></div>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <div class="finale">
+    <h2>Pokud tohle čteš, Adame… mise splněna. 🫡</h2>
+    <p>Vytvořeno s láskou, memama a bez újmy na trolejbusech.</p>
+    <button class="confetti-btn" onclick="boom()">🎉 Oslavit Adama</button>
+  </div>
+
+  <footer>🚎 Made with ❤️ by a student who should've been studying · 2026</footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Easter egg toast messages
+    const msgs = [
+      "🚎 Adam ucítil vibrace ve trolejbusové síle…",
+      "🚎 Někde právě trolejbus zatroubil na Adamovu počest.",
+      "🚎 +10 bodů za obdivování trolejbusu!",
+      "🚎 Adam pozná trolejbus podle zvuku.",
+      "🚎 HONK HONK!",
+      "🚎 Achievement unlocked: Trolleybus Fan!",
+    ];
+
+    let tt;
+    function honk() {
+      const t = document.getElementById('toast');
+      t.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+      clearTimeout(tt);
+      t.classList.remove('show');
+      void t.offsetWidth;
+      t.classList.add('show');
+      tt = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Counter animation
+    const nums = document.querySelectorAll('.num[data-target]');
+    let counted = false;
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        nums.forEach(el => {
+          const target = +el.dataset.target, start = performance.now();
+          (function tick(now) {
+            const p = Math.min((now - start) / 1800, 1);
+            el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target).toLocaleString();
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = target.toLocaleString();
+          })(start);
+        });
+      }
+    }, { threshold: 0.3 });
+    obs.observe(document.getElementById('facts'));
+
+    // Confetti
+    const c = document.getElementById('confetti'), ctx = c.getContext('2d');
+    let pieces = [], raf;
+    function resize() { c.width = innerWidth; c.height = innerHeight; }
+    resize(); addEventListener('resize', resize);
+
+    function boom() {
+      pieces = [];
+      const colors = ['#e63946','#457b9d','#f4a261','#2a9d8f','#e9c46a','#264653'];
+      for (let i = 0; i < 150; i++)
+        pieces.push({
+          x: Math.random()*c.width, y: Math.random()*c.height - c.height,
+          w: 5+Math.random()*7, h: 3+Math.random()*5,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          vx: (Math.random()-.5)*4, vy: 2+Math.random()*3,
+          r: Math.random()*360, rs: (Math.random()-.5)*10, o: 1
+        });
+      if (raf) cancelAnimationFrame(raf);
+      (function draw() {
+        ctx.clearRect(0,0,c.width,c.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.o <= 0) return; alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.r += p.rs;
+          if (p.y > c.height) p.o -= 0.02;
+          ctx.save(); ctx.globalAlpha = Math.max(0,p.o);
+          ctx.translate(p.x,p.y); ctx.rotate(p.r*Math.PI/180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+          ctx.restore();
+        });
+        if (alive) raf = requestAnimationFrame(draw);
+        else ctx.clearRect(0,0,c.width,c.height);
+      })();
+    }
+  </script>
+</body>
+</html>
